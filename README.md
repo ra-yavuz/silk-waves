@@ -1,17 +1,17 @@
 # Silk Waves
 
-Silk Waves is a live wallpaper for KDE Plasma 6 by [Ramazan Yavuz](https://github.com/ra-yavuz). Fine strands of violet, coral and blue light drift across a dark sky. A strong beat sends a ripple from the center to the edges. When the music stops, the waves settle back into a slow drift.
+Silk Waves is a live wallpaper for KDE Plasma 6 by [Ramazan Yavuz](https://github.com/ra-yavuz). Fine strands of violet, coral and blue light drift across a dark sky. Play a beat to send warm ripples out from the center. Clap or speak to send cool ripples in from both edges. The strands bend and twist where the ripples meet. In silence they settle back into a slow drift.
 
 [![Violet, coral and blue light weaving through a dark star field](docs/silk-waves.png)](https://ra-yavuz.github.io/silk-waves/)
 
-[Watch the 12-second music preview](https://ra-yavuz.github.io/silk-waves/) · [Download the wallpaper](https://github.com/ra-yavuz/silk-waves/releases/download/v1.3.0/silk-waves-1.3.0.zip)
+[Watch the 12-second music preview](https://ra-yavuz.github.io/silk-waves/) · [Download the wallpaper](https://github.com/ra-yavuz/silk-waves/releases/download/v1.4.0/silk-waves-1.4.0.zip)
 
 ## Install
 
-Download [silk-waves-1.3.0.zip](https://github.com/ra-yavuz/silk-waves/releases/download/v1.3.0/silk-waves-1.3.0.zip). Open a terminal in the download folder and run
+Download [silk-waves-1.4.0.zip](https://github.com/ra-yavuz/silk-waves/releases/download/v1.4.0/silk-waves-1.4.0.zip). Open a terminal in the download folder and run
 
 ```sh
-kpackagetool6 --type Plasma/Wallpaper --install silk-waves-1.3.0.zip
+kpackagetool6 --type Plasma/Wallpaper --install silk-waves-1.4.0.zip
 ```
 
 Right-click the desktop, open the wallpaper settings and choose **Audictorium · Silk Waves** as the wallpaper type. Click **Apply**. The installation is just for your account.
@@ -25,9 +25,11 @@ Under **React to**, set the two checkboxes and click **Apply**.
 | Desktop audio | Microphone | What happens |
 | --- | --- | --- |
 | Off | Off | The waves drift at the speed you choose. |
-| On | Off | Music, videos and other sounds on the default output move the waves. This is the default. |
-| Off | On | The waves respond to your voice, claps or a nearby instrument. |
-| On | On | The stronger of the two signals drives the waves. |
+| On | Off | Sound on the default output sends warm ripples outward. This is the default. |
+| Off | On | Your voice, claps or a nearby instrument send cool ripples inward. |
+| On | On | Both ripples move independently and pass through each other. |
+
+Silk Waves follows changes in each sound level 25 times a second. A sharp attack sends a crest along the strands with a smaller ripple behind it. A held note keeps the strands moving gently. The meters measure loudness, so notes at different pitches can look alike.
 
 The microphone is off by default. If you turn it on, the wallpaper reads the sound level from the default microphone while the animation runs. The setting persists across logins. Muting the input or unchecking **Microphone** and applying the change releases the microphone meter. The wallpaper runs locally and never saves, transcribes or sends audio.
 
@@ -63,7 +65,9 @@ executable path. Then install with `kpackagetool6 -t Plasma/Wallpaper -i "$PWD/p
 For an optional still and 12-second preview, run `python3 preview.py` with PyQt6,
 FFmpeg and a working offscreen OpenGL context. The preview window renders only the artwork.
 Use `python3 preview.py --audio music.wav` to render a separate audio-reactive preview
-with the first 12 seconds of your music.
+with the first 12 seconds of your music. Add `--mic voice.wav` to simulate the microphone
+from a second file. Both files are audible in the preview. Run `python3 test_motion.py`
+to check the direction of each ripple and the return to silence without opening audio devices.
 
 ## License
 

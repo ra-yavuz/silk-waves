@@ -3,12 +3,12 @@
   "KPlugin": {
     "Id": "org.audictorium.silkwaves",
     "Name": "Audictorium · Silk Waves",
-    "Description": "Violet, coral and blue waves drift over a dark sky. Let them pulse with desktop audio, your microphone or both.",
+    "Description": "Desktop audio sends warm ripples outward. Your microphone sends cool ripples inward. Choose either, both or a quiet drift.",
     "Icon": "preferences-desktop-wallpaper",
     "Authors": [{"Name":"Ramazan Yavuz"}],
     "License": "MIT",
     "Website": "https://ra-yavuz.github.io/silk-waves/",
-    "Version": "1.3.0",
+    "Version": "1.4.0",
     "EnabledByDefault": true
   }
 }

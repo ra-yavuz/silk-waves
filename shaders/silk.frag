@@ -8,8 +8,10 @@ layout(std140,binding=0) uniform params {
     float phase;
     vec2 view;
     float band;
-    float energy;
-    vec4 ripple;
+    float subframe;
+    vec2 levels;
+    mat4 outgoing;
+    mat4 incoming;
 };
 void main() {
     float slope = min(2.0, length(vec2(dFdx(strip.y),dFdy(strip.y))));

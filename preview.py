@@ -21,19 +21,32 @@ fps, seconds = 30, 12
 width, height = 1920, 1080
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--audio", type=Path, help="Use the first 12 seconds of a local music file")
+parser.add_argument("--mic", type=Path, help="Use a local file to simulate microphone input")
 args = parser.parse_args()
-audio_args = ["-an"]
-filename = "silk-waves.mp4"
-if args.audio:
-    track = str(args.audio.resolve(strict=True))
+
+
+def peaks(path):
     # Match Plasma's 25 Hz peak meter, independent of the video frame rate.
+    if not path:
+        return [0.0] * (seconds * 25)
     samples = array("f", subprocess.check_output([
-        "ffmpeg", "-loglevel", "error", "-i", track, "-ac", "1", "-ar", "48000",
-        "-af", "apad", "-t", str(seconds), "-f", "f32le", "pipe:1"]))
-    peaks = [max(map(abs, samples[i:i+1920])) for i in range(0, len(samples), 1920)]
-    audio_args = ["-i", track, "-map", "0:v:0", "-map", "1:a:0", "-t", str(seconds),
-                  "-c:a", "aac", "-b:a", "160k", "-map_metadata", "-1"]
-    filename = "silk-waves-music.mp4"
+        "ffmpeg", "-loglevel", "error", "-i", str(path.resolve(strict=True)),
+        "-ac", "1", "-ar", "48000", "-af", "apad", "-t", str(seconds), "-f", "f32le", "pipe:1"]))
+    return [max(map(abs, samples[i:i+1920])) for i in range(0, len(samples), 1920)]
+
+
+music, voice = peaks(args.audio), peaks(args.mic)
+tracks = [path for path in (args.audio, args.mic) if path]
+audio_args = []
+if tracks:
+    for track in tracks:
+        audio_args += ["-i", str(track.resolve())]
+    if len(tracks) == 2:
+        audio_args += ["-filter_complex", "[1:a][2:a]amix=inputs=2:normalize=0,"
+                       "alimiter=limit=0.96:level=0:latency=1[mix]"]
+    audio_args += ["-map", "0:v:0", "-map", "[mix]" if len(tracks) == 2 else "1:a:0",
+                   "-t", str(seconds), "-c:a", "aac", "-b:a", "160k", "-map_metadata", "-1"]
+filename = "silk-waves-music.mp4" if tracks else "silk-waves.mp4"
 app = QGuiApplication(sys.argv)
 view = QQuickView()
 view.setResizeMode(QQuickView.ResizeMode.SizeRootObjectToView)
@@ -53,12 +66,13 @@ encoder = subprocess.Popen([
 try:
     for i in range(fps * seconds):
         if i:
-            scene.advance(1000 / fps, peaks[i * 25 // fps] if args.audio else 0.0)
+            index = max(0, i * 25 // fps - 1)
+            scene.advance(1000 / fps, music[index], voice[index])
         app.processEvents()
         frame = view.grabWindow().convertToFormat(QImage.Format.Format_RGB888)
         if frame.sizeInBytes() != width * height * 3:
             raise RuntimeError("Invalid frame")
-        if not args.audio and i == 0 and not frame.save(str(out / "silk-waves.png")):
+        if not tracks and i == 0 and not frame.save(str(out / "silk-waves.png")):
             raise RuntimeError("Unable to write preview")
         encoder.stdin.write(frame.constBits().asstring(frame.sizeInBytes()))
 finally:

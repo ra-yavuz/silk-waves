@@ -7,7 +7,6 @@ layout(std140,binding=0) uniform params {
     float phase;
     vec2 view;
     float energy;
-    vec4 ripple;
 };
 const vec3 colors[9] = vec3[9](/*COLORS*/);
 
@@ -38,7 +37,7 @@ void main() {
     color += mix(vec3(0.043,0.009,0.098),vec3(0.078,0.003,0.042),
                  exp(-28.0*(uv.x-0.60)*(uv.x-0.60))) * exp(-3.7*y*y);
     color += tint * ((0.107 + 0.035*energy)*exp(-12.0*y*y));
-    tint *= 1.0 + 0.40 * energy + 1.1 * ripple.y;
+    tint *= 1.0 + 0.70 * energy;
     color += tint * (0.65*specks(pos,30.0,0.0)*exp(-3.0*y*y)
                   + 0.56*specks(pos,13.0,view.x*0.014)*exp(-12.0*y*y));
     fragColor = vec4(color,1.0)*qt_Opacity;
