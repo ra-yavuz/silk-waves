@@ -1,0 +1,12 @@
+name: Wallpaper checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check build.js && node --check pattern.js
+      - run: python3 -m py_compile preview.py
+      - run: python3 check.py

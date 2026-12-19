@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Silk Waves | Live wallpaper for KDE Plasma 6</title>
+  <meta name="description" content="Watch fine threads of light drift across your desktop or move to music and your voice. An open-source KDE Plasma 6 wallpaper by Ramazan Yavuz.">
+  <meta name="author" content="Ramazan Yavuz">
+  <meta name="theme-color" content="#08080f">
+  <link rel="canonical" href="https://ra-yavuz.github.io/silk-waves/">
+  <meta property="og:title" content="Silk Waves">
+  <meta property="og:description" content="A live wallpaper for KDE Plasma 6. Let the waves drift or move them with sound.">
+  <meta property="og:image" content="https://ra-yavuz.github.io/silk-waves/silk-waves.png">
+  <meta property="og:url" content="https://ra-yavuz.github.io/silk-waves/">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root { color-scheme: dark; --ink: #f7f3fe; --sub: #bdb7cd; --line: #2b273b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #08080f; color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+    a { color: inherit; text-underline-offset: .25em; }
+    a:hover { color: #ffb5cf; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid #ed9bff; outline-offset: 5px; }
+    nav, footer, .guide { width: min(89%, 68rem); margin-inline: auto; }
+    nav, nav a, .controls, .cta, button, .download { display: flex; align-items: center; }
+    nav { padding-block: 1.2rem; justify-content: space-between; font-size: .94rem; }
+    nav a { text-decoration: none; gap: .6rem; }
+    nav img { width: 2.25rem; height: 2.25rem; filter: invert(1); }
+    header { text-align: center; padding: clamp(1.75rem, 5vh, 5rem) 1rem 0; }
+    .label { color: #c8b6fb; letter-spacing: .19em; font-size: .74rem; font-weight: 650; text-transform: uppercase; }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+    h1 { font-size: clamp(4rem, 9.2vw, 8.6rem); line-height: 1; letter-spacing: -.061em; margin: .45rem 0 .8rem; }
+    h1 em { color: #e1b6ff; background: linear-gradient(110deg,#c3a9ff 10%,#ffaad1 70%,#ffb292); background-clip: text; -webkit-text-fill-color: transparent; padding-right: .07em; }
+    header p { color: var(--sub); font-size: clamp(1rem,1.5vw,1.23rem); margin: auto; max-width: 37em; text-wrap: balance; }
+    figure { margin: 0 auto; max-width: 125rem; }
+    video { width: 100%; height: clamp(15rem, 30vw, 31rem); display: block; object-fit: cover; mask-image: linear-gradient(transparent,black 12%,black 88%,transparent); }
+    .controls, .cta { gap: .7rem; justify-content: center; flex-wrap: wrap; }
+    .controls { position: relative; margin-top: -.35rem; }
+    button, .download { gap: .55rem; font: inherit; padding: .62rem 1rem; border-radius: 2rem; cursor: pointer; }
+    button { border: 1px solid #39334e; background: #14121f; color: #eee8ff; font-size: .9rem; }
+    button:hover { background: #252038; }
+    button svg, .download svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .cta { margin: 2rem auto 4rem; gap: 1.5rem; }
+    .download { padding: .87rem 1.45rem; background: #e3d3ff; color: #140e21; font-weight: 650; text-decoration: none; }
+    .download:hover { background: #f4eafa; color: #140e21; }
+    .guide { display: grid; grid-template-columns: 1.2fr 1fr; gap: 6%; padding: 2.6rem 0; border-block: 1px solid var(--line); }
+    section { min-width: 0; }
+    h2 { font-size: 2.1rem; letter-spacing: -.035em; margin: 0; }
+    p { color: var(--sub); margin: .6rem 0; }
+    strong { color: var(--ink); font-weight: 600; }
+    pre { font: .87rem/1.65 monospace; background: #15131f; border-radius: .5rem; white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem; color: #e8d5ff; }
+    footer { padding-block: 1.8rem 3rem; font-size: .86rem; }
+    [hidden] { display: none; }
+    @media (max-width: 760px) {
+      .guide { grid-template-columns: 1fr; gap: 1.4rem; }
+      .cta { margin-bottom: 2.5rem; gap: 1.2rem; flex-direction: column; }
+      nav { font-size: .87rem; }
+      header { padding-top: 1.2rem; }
+      video { height: clamp(14rem, 48vw, 17rem); }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Project links">
+    <a href="https://ra-yavuz.github.io/#silk-waves"><img src="mark.svg" alt="">Ramazan Yavuz</a>
+    <a href="https://github.com/ra-yavuz/silk-waves">View on GitHub ↗</a>
+  </nav>
+  <main>
+    <header>
+      <div class="label">Live wallpaper for KDE Plasma 6</div>
+      <h1>Silk <em>Waves</em></h1>
+      <p>Let ribbons of light drift across your desktop, or move them with music and your voice.</p>
+    </header>
+    <figure aria-label="Twelve-second wallpaper preview with an original instrumental loop">
+      <video controls muted loop playsinline preload="metadata" poster="silk-waves.png" aria-label="Violet, coral and blue waves swell and brighten with the beat">
+        <source src="silk-waves.mp4" type='video/mp4; codecs="avc1.64001f,mp4a.40.2"'>
+        <source src="silk-waves.webm" type="video/webm">
+        <a href="silk-waves.mp4">Watch the preview</a>
+      </video>
+      <div class="controls" hidden>
+        <button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>Play preview</span></button>
+        <button id="sound" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 9l6 6m0-6-6 6"/></svg><span>Turn sound on</span></button>
+      </div>
+    </figure>
+    <div class="cta">
+      <a class="download" href="https://github.com/ra-yavuz/silk-waves/releases/download/v1.3.0/silk-waves-1.3.0.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download v1.3.0 · ZIP</a>
+      <a href="#install">How to install ↓</a>
+    </div>
+    <div class="guide">
+      <section id="install">
+        <h2>Install on Plasma 6</h2>
+        <p>Open a terminal in the folder where you saved the ZIP and run</p>
+        <pre><code>kpackagetool6 --type Plasma/Wallpaper --install silk-waves-1.3.0.zip</code></pre>
+        <p>Right-click the desktop and open wallpaper settings. Select <strong>Audictorium · Silk Waves</strong> and click <strong>Apply</strong>.</p>
+        <p>Already installed? Follow the <a href="https://github.com/ra-yavuz/silk-waves#install">update instructions</a>.</p>
+      </section>
+      <section>
+        <h2>Choose what moves it</h2>
+        <p>Under <strong>React to</strong>, choose <strong>Desktop audio</strong>, <strong>Microphone</strong> or both. Clear both for a gentle drift. Adjust the speed and the strength of the ripples independently.</p>
+        <p>The mic is off by default. If enabled, it follows the sound level while the waves move. No audio is saved or sent anywhere.</p>
+        <p>The wallpaper uses hardware-accelerated Qt Quick. Audio response uses Plasma Audio Volume.</p>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Ramazan Yavuz · <a href="https://github.com/ra-yavuz/silk-waves/blob/main/LICENSE">MIT License</a> · <a href="https://github.com/ra-yavuz/silk-waves/releases">Releases</a></p>
+    <p>Provided as is, without warranty. You accept all risk from installing and using this software.</p>
+  </footer>
+  <script>
+    const video = document.querySelector("video");
+    const play = document.querySelector("#play");
+    const sound = document.querySelector("#sound");
+    const controls = document.querySelector(".controls");
+    function render() {
+      play.querySelector("span").textContent = video.paused ? "Play preview" : "Pause preview";
+      play.querySelector("path").setAttribute("d", video.paused ? "M7 4l13 8-13 8z" : "M8 5v14m8-14v14");
+      sound.querySelector("span").textContent = video.muted ? "Turn sound on" : "Mute sound";
+      sound.querySelector("path:last-child").setAttribute("d", video.muted ? "M16 9l6 6m0-6-6 6" : "M16 8q4 4 0 8M19 5q7 7 0 14");
+    }
+    for (const event of ["play", "pause", "volumechange"]) video.addEventListener(event, render);
+    play.addEventListener("click", () => video.paused ? video.play().catch(render) : video.pause());
+    sound.addEventListener("click", () => {
+      video.muted = !video.muted;
+      if (!video.muted && video.paused) video.play().catch(render);
+    });
+    video.addEventListener("error", () => { controls.hidden = true; video.controls = true; });
+    controls.hidden = false;
+    video.controls = false;
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) video.play().catch(render);
+  </script>
+</body>
+</html>

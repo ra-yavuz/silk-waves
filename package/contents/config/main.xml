@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="Speed" type="Int">
+      <label>Motion speed in percent</label>
+      <default>130</default>
+      <min>0</min>
+      <max>300</max>
+    </entry>
+    <entry name="AudioEnabled" type="Bool">
+      <label>React to audio on the default output</label>
+      <default>true</default>
+    </entry>
+    <entry name="MicrophoneEnabled" type="Bool">
+      <label>React to the default microphone</label>
+      <default>false</default>
+    </entry>
+    <entry name="MicSensitivity" type="Int">
+      <label>Microphone sensitivity in percent</label>
+      <default>100</default>
+      <min>10</min>
+      <max>300</max>
+    </entry>
+    <entry name="AudioStrength" type="Int">
+      <label>Audio response in percent</label>
+      <default>100</default>
+      <min>10</min>
+      <max>200</max>
+    </entry>
+    <entry name="PauseWhenCovered" type="Bool">
+      <label>Pause behind maximized windows</label>
+      <default>true</default>
+    </entry>
+  </group>
+</kcfg>
