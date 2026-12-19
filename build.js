@@ -16,9 +16,12 @@ const colors = palette.map(
       .join(',') +
     ')/255.0'
 )
-const controls = ribbons.flatMap(([upper, lower]) =>
-  upper.map((a, i) => 'vec2(' + a.toFixed(4) + ',' + lower[i].toFixed(4) + ')')
-)
+// Pad each closed spline with one point before and two after it. This
+// gives the join the same position and tangent from either direction.
+const controls = ribbons.flatMap(([upper, lower]) => {
+  const path = upper.map((a, i) => 'vec2(' + a.toFixed(4) + ',' + lower[i].toFixed(4) + ')')
+  return [path.at(-1), ...path, path[0], path[1]]
+})
 try {
   for (const name of ['silk.vert', 'silk.frag', 'sky.frag']) {
     const src = readFileSync('shaders/' + name, 'utf8')

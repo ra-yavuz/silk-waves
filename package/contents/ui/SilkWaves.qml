@@ -138,7 +138,7 @@ Item {
         ShaderEffect {
             anchors.fill: parent
             required property int index
-            property real phase: scene.phase
+            property real phase: scene.phase % 100
             property real subframe: scene.elapsed / 40
             property vector2d levels: Qt.vector2d(playback.energy, voice.energy)
             property matrix4x4 outgoing: playback.trace

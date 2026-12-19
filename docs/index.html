@@ -69,10 +69,10 @@
     <header>
       <div class="label">Live wallpaper for KDE Plasma 6</div>
       <h1>Silk <em>Waves</em></h1>
-      <p>Let ribbons of light drift across your desktop, or move them with music and your voice.</p>
+      <p>Three ribbons flow from left to right. Music and your voice shape 219 strands of light.</p>
     </header>
     <figure aria-label="Twelve-second wallpaper preview with an original instrumental loop">
-      <video controls muted loop playsinline preload="metadata" poster="silk-waves.png" aria-label="Warm ripples move outward, cool ripples travel inward, then both cross">
+      <video controls muted loop playsinline preload="metadata" poster="silk-waves.png" aria-label="Violet ribbons flow right as music and a simulated mic bend the strands">
         <source src="silk-waves.mp4" type='video/mp4; codecs="avc1.64001f,mp4a.40.2"'>
         <source src="silk-waves.webm" type="video/webm">
         <a href="silk-waves.mp4">Watch the preview</a>
@@ -83,20 +83,21 @@
       </div>
     </figure>
     <div class="cta">
-      <a class="download" href="https://github.com/ra-yavuz/silk-waves/releases/download/v1.4.0/silk-waves-1.4.0.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download v1.4.0 · ZIP</a>
+      <a class="download" href="https://github.com/ra-yavuz/silk-waves/releases/download/v1.6.0/silk-waves-1.6.0-x86_64.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Spectrum v1.6.0 · x86-64</a>
       <a href="#install">How to install ↓</a>
     </div>
     <div class="guide">
       <section id="install">
         <h2>Install on Plasma 6</h2>
-        <p>Open a terminal in the folder where you saved the ZIP and run</p>
-        <pre><code>kpackagetool6 --type Plasma/Wallpaper --install silk-waves-1.4.0.zip</code></pre>
+        <p>The Spectrum ZIP was built for Linux x86-64 with Qt 6.10.2 and glibc 2.43. In the download folder, run</p>
+        <pre><code>kpackagetool6 --type Plasma/Wallpaper --install silk-waves-1.6.0-x86_64.zip</code></pre>
         <p>Right-click the desktop and open wallpaper settings. Select <strong>Audictorium · Silk Waves</strong> and click <strong>Apply</strong>.</p>
+        <p>For older systems and other architectures, use the <a href="https://github.com/ra-yavuz/silk-waves/releases/download/v1.6.0/silk-waves-1.6.0.zip">lightweight ZIP</a> with volume-driven ripples or <a href="https://github.com/ra-yavuz/silk-waves#build-from-source">build Spectrum locally</a>.</p>
         <p>Already installed? Follow the <a href="https://github.com/ra-yavuz/silk-waves#install">update instructions</a>.</p>
       </section>
       <section>
         <h2>Choose what moves it</h2>
-        <p>Under <strong>React to</strong>, choose <strong>Desktop audio</strong> for warm ripples that travel out from the center. Choose <strong>Microphone</strong> for cool ripples that travel in from the edges. Check both to see them cross, or clear both for a gentle drift.</p>
+        <p>Under <strong>React to</strong>, choose <strong>Desktop audio</strong> to twist the ribbons with bass and scatter sparks with treble. Choose <strong>Microphone</strong> to open a blue arc with your voice. Both can work together. Clear both for a steady flow.</p>
         <p>The preview uses a music loop to demonstrate playback first, then a simulated mic, then both. The real mic is off by default. The wallpaper never saves or sends audio.</p>
         <p>The wallpaper uses hardware-accelerated Qt Quick. Audio response uses Plasma Audio Volume.</p>
       </section>

@@ -37,9 +37,8 @@ def difference(first, second, x, width):
 
 def regions(first, second):
     unit = first.width() // 12
-    center = difference(first, second, 5 * unit, 2 * unit)
-    edges = difference(first, second, 0, unit) + difference(first, second, 11 * unit, unit)
-    return center, edges
+    return (difference(first, second, 0, 2 * unit),
+            difference(first, second, 10 * unit, 2 * unit))
 
 
 def pulse(music, mic):
@@ -54,17 +53,17 @@ def pulse(music, mic):
 
 
 idle = frame()
-for playback, microphone, outward in [(0.6, 0.0, True), (0.0, 0.04, False)]:
+for playback, microphone in [(0.6, 0.0), (0.0, 0.04)]:
     early, late = pulse(playback, microphone)
-    center, edges = regions(idle, early)
-    assert center > 1.5 * edges if outward else edges > 1.5 * center
-    center, edges = regions(idle, late)
-    assert edges > 1.5 * center if outward else center > 1.5 * edges
-    if outward:
+    left, right = regions(idle, early)
+    assert left > 1.5 * right, (left, right)
+    left, right = regions(idle, late)
+    assert right > 1.5 * left, (left, right)
+    if playback:
         music_only = early
 
 together, _ = pulse(0.6, 0.04)
-center, edges = regions(music_only, together)
-assert edges > 1.5 * center, "Loud playback masked the quieter microphone"
+left, right = regions(music_only, together)
+assert left > 1.5 * right, "Loud playback masked the quieter microphone"
 assert pulse(0.0, 0.002) == (idle, idle), "Quiet background noise triggered a ripple"
-print("Verified outward playback, inward microphone motion, simultaneous input and silence.")
+print("Verified left-to-right playback and microphone motion, simultaneous input and silence.")

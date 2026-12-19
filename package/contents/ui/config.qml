@@ -38,7 +38,7 @@ Kirigami.FormLayout {
             opacity: 0.8
             text: microphone.checked
                 ? qsTr("Uses the default microphone while the waves move. No audio is saved.")
-                : qsTr("Uncheck both for the original animation.")
+                : qsTr("Uncheck both for a steady flow without sound.")
         }
     }
     Controls.SpinBox {

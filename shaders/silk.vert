@@ -14,19 +14,18 @@ layout(std140,binding=0) uniform params {
     mat4 outgoing;
     mat4 incoming;
 };
-const vec2 points[51] = vec2[51](/*CONTROLS*/);
+const vec2 points[60] = vec2[60](/*CONTROLS*/);
 const vec3 colors[9] = vec3[9](/*COLORS*/);
 const float pi = 3.14159265;
 
 vec2 curve(float x) {
-    int start = 17 * int(band);
-    float u = x * 16.0;
-    int j = min(15, int(u));
-    float t = u - float(j);
-    vec2 a = points[start + max(0,j-1)];
-    vec2 b = points[start+j];
-    vec2 c = points[start+j+1];
-    vec2 d = points[start+min(16,j+2)];
+    float u = fract(x) * 17.0;
+    int j = 20 * int(band) + int(u);
+    float t = fract(u);
+    vec2 a = points[j];
+    vec2 b = points[j+1];
+    vec2 c = points[j+2];
+    vec2 d = points[j+3];
     return b + 0.5*t*((c-a) + t*((2.0*a-5.0*b+4.0*c-d) + t*(3.0*b-3.0*c+d-a)));
 }
 
@@ -59,12 +58,12 @@ void main() {
     float i = floor(row*0.5);
     float k = i/72.0;
     float x = qt_MultiTexCoord0.x;
-    float t = phase;
-    // Round the turn where the left and right waves meet.
-    float u = 2.0*x - 1.0;
-    float radius = (sqrt(u*u + 0.0036) - 0.06) / (sqrt(1.0036) - 0.06);
-    vec2 music = wave(outgoing, radius);
-    vec2 mic = wave(incoming, 1.0 - radius);
+    float cycle = phase/100.0;
+    float travel = (17.0+band)*cycle;
+    float path = 2.0*pi*(x-travel);
+    float drift = 2.0*pi*cycle;
+    vec2 music = wave(outgoing, x);
+    vec2 mic = wave(incoming, x);
     // The first ribbon follows the speakers, the third follows the mic.
     // Both waves pass through the middle ribbon, even when one is quieter.
     float m = 1.0 - 0.37 * band;
@@ -72,15 +71,15 @@ void main() {
     float bend = m * music.x - v * mic.x;
     float roll = m * music.y + v * mic.y;
     float glow = min(1.0, m * abs(music.x) + v * abs(mic.x) + 0.5 * abs(roll));
-    float flow = m * levels.x * sin(16.0*radius - 5.0*t + band)
-               + v * levels.y * sin(19.0*radius + 6.0*t - band);
-    float dx = 0.021*sin(t*0.58+band*3.0+x*6.0) + 0.009*sin(t*1.24-x*10.0);
-    dx += (0.018 * roll + 0.010 * flow) * (2.0*x-1.0);
-    float width = min(1.0,0.28+view.x/1350.0);
-    vec2 ends = curve(clamp(0.5+(x-0.5)*width+dx,0.0,1.0));
-    ends.x += 0.053*sin(t*0.91+x*17.0+band*1.7)+0.019*sin(x*36.0-t*0.87+band);
-    ends.y += 0.057*sin(x*14.0-t+band*2.0);
-    float twist = 0.067*sin(x*23.0+t*0.83+band*4.0)+0.017*sin(x*39.0-t+band);
+    float flow = m * levels.x * sin(3.0*path-8.0*drift+band)
+               + v * levels.y * sin(4.0*path-6.0*drift-band);
+    float dx = .021*sin(path+band*3.0+4.0*drift)+.009*sin(2.0*path-6.0*drift);
+    dx += .018*roll+.010*flow;
+    float width = min(1.0,.28+view.x/1350.0);
+    vec2 ends = curve(.5+(x-.5)*width-travel+dx);
+    ends.x += .053*sin(3.0*path+9.0*drift+band*1.7)+.019*sin(6.0*path-13.0*drift+band);
+    ends.y += .057*sin(2.0*path-8.0*drift+band*2.0);
+    float twist = .067*sin(4.0*path+10.0*drift+band*4.0)+.017*sin(6.0*path-11.0*drift+band);
     float center = mix(ends.x,ends.y,0.5-0.5*cos(k*pi))+sin(k*pi)*twist;
     center += 0.147 * bend + 0.032 * flow
             + 0.103 * roll * cos(k*pi) + 0.053 * bend * sin(2.0*k*pi);

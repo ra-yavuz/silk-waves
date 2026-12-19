@@ -3,12 +3,16 @@
   "KPlugin": {
     "Id": "org.audictorium.silkwaves",
     "Name": "Audictorium · Silk Waves",
-    "Description": "Desktop audio sends warm ripples outward. Your microphone sends cool ripples inward. Choose either, both or a quiet drift.",
+    "Description": "Light flows from left to right in three ribbons. Let music and your microphone send ripples along them.",
     "Icon": "preferences-desktop-wallpaper",
-    "Authors": [{"Name":"Ramazan Yavuz"}],
+    "Authors": [
+      {
+        "Name": "Ramazan Yavuz"
+      }
+    ],
     "License": "MIT",
     "Website": "https://ra-yavuz.github.io/silk-waves/",
-    "Version": "1.4.0",
+    "Version": "1.6.0",
     "EnabledByDefault": true
   }
 }

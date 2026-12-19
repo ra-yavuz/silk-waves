@@ -32,5 +32,13 @@ for asset in re.findall(r'(?:src|poster)="([^"]+)"', page):
     assert (root / "docs" / asset).stat().st_size > 0, asset
 version = plugin["Version"]
 release = f"/releases/download/v{version}/silk-waves-{version}.zip"
-assert release in page and release in (root / "README.md").read_text()
+native = release.replace(".zip", "-x86_64.zip")
+for text in [page, (root / "README.md").read_text()]:
+    assert release in text and native in text
+spectrum = root / "spectrum"
+assert (spectrum / "compile.sh").stat().st_mode & 0o111
+assert (spectrum / "Spectrum.cpp").stat().st_size
+scene = (spectrum / "SpectrumScene.qml").read_text()
+for shader in re.findall(r'"([\w.]+)\.qsb"', scene):
+    assert (spectrum / shader).is_file() or (ui / (shader + ".qsb")).is_file(), shader
 print(f"Verified Silk Waves {version} package references and controls.")
